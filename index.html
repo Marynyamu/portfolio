@@ -198,6 +198,7 @@ footer { text-align: center; padding-top: 26px; font-size: 14px; color: var(--mu
         <div class="btns">
           <a class="btn solid" href="#projects">View my projects</a>
           <a class="btn line" href="#contact">Contact me</a>
+          <a class="btn line" href="Mary-Nyamu-CV.pdf" download>Download CV</a>
         </div>
       </div>
       <div class="photo" aria-hidden="true">
@@ -381,6 +382,7 @@ document.getElementById("project-list").innerHTML = html;
   if (CONFIG.email) out += "<a href='mailto:" + CONFIG.email + "'>Email Me</a>";
   if (CONFIG.linkedin) out += "<a href='" + CONFIG.linkedin + "' target='_blank' rel='noopener noreferrer'>LinkedIn Profile</a>";
   if (CONFIG.github) out += "<a href='" + CONFIG.github + "' target='_blank' rel='noopener noreferrer'>GitHub Repositories</a>";
+  out += "<a href='Mary-Nyamu-CV.pdf' download>Download CV (PDF)</a>";
   document.getElementById("links").innerHTML = out;
 })();
 </script>
