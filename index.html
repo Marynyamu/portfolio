@@ -103,6 +103,9 @@ section { padding-block: clamp(32px, 5vw, 56px) 0; }
 .fact:nth-child(1) i { background: var(--blue-soft); color: var(--blue); }
 .fact:nth-child(2) i { background: var(--mint); color: #17795A; }
 .fact:nth-child(3) i { background: var(--peach); color: #C0502A; }
+.fact:nth-child(4) i { background: var(--blue-soft); color: var(--blue); }
+.fact:nth-child(2) i { font-size: 12px; }
+.win-body img { display: block; width: 100%; height: auto; border-radius: 10px; }
 
 /* skills */
 .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -216,7 +219,8 @@ footer { text-align: center; padding-top: 26px; font-size: 14px; color: var(--mu
         </div>
         <div class="facts">
           <div class="fact"><i>NOW</i><div><b>Data Analyst &amp; Accountant</b><span>Lensad Business Solutions</span></div></div>
-          <div class="fact"><i>ALX</i><div><b>Data Analytics programme</b><span>Excel, SQL and Power BI, completed</span></div></div>
+          <div class="fact"><i>2022–24</i><div><b>Business Specialist · Junior Software Engineer</b><span>Techpaax Business Solutions</span></div></div>
+          <div class="fact"><i>ALX</i><div><b>Data Analytics Certificate</b><span>Excel, SQL and Power BI · 2026</span></div></div>
           <div class="fact"><i>BCom</i><div><b>Bachelor of Commerce</b><span>Mount Kenya University</span></div></div>
         </div>
       </div>
@@ -244,7 +248,7 @@ footer { text-align: center; padding-top: 26px; font-size: 14px; color: var(--mu
     </section>
 
     <section id="projects">
-      <div class="sec-head"><h2>My projects</h2><p>Three pieces of work. Tap "Read case study" or view the GitHub code for details.</p></div>
+      <div class="sec-head"><h2>My projects</h2><p>Three pieces of work, built on sample or public data. Tap "Read case study" for the details.</p></div>
       <div class="projects" id="project-list"></div>
     </section>
 
@@ -323,22 +327,22 @@ function kpis(items) {
 
 var PROJECTS = [
   {
-    pv: "pv1", meta: "Excel · Power Query · Greenfield Academy",
+    pv: "pv1", meta: "Power BI · Power Query · Greenfield Academy",
     title: "Fee Collection and Expense Dashboard",
-    lead: "A termly workbook that shows the board what was billed, what came in, and where the money went.",
-    tools: ["Excel", "Power Query", "PivotTables", "KPI cards"],
+    lead: "A Power BI dashboard that shows a school board what was billed, what was collected, and where the money went in 2025.",
+    tools: ["Power BI", "Power Query", "DAX", "KPI cards"],
     githubUrl: "https://github.com/Marynyamu/school-fee-collection-dashboard",
-    q: "Which months and classes are behind on fees, and are expenses on budget?",
-    a: "I combined fee ledgers and expense records with Power Query, summarised them with PivotTables, and added KPI cards and charts for the board pack.",
-    r: "One workbook with the same layout every term, instead of several manual summaries.",
-    win: { title: "Term 2 · Fee collection", body: kpis([["Billed", "6.13M"], ["Collected", "5.40M"], ["Rate", "88%", true]]) + bars([["Jan", 88], ["Feb", 91], ["Mar", 92], ["Apr", 81], ["May", 91]], "%", 520, 210) }
+    q: "How much of the billed fees has actually been collected, which classes are furthest behind, and are expenses running ahead of collections?",
+    a: "I cleaned and combined the fee receipt export and expense records in Power Query, wrote DAX measures for billed, paid and collection rate, and built a one-page report with class and date filters and a payment-method breakdown (M-Pesa, cash, cheque, bank).",
+    r: "The board can see at a glance that collections are far below billing, which classes to follow up first, and the months where spending ran ahead of fees.",
+    win: { title: "2025 · Fee collection & expenses", body: kpis([["Billed", "5M"], ["Paid", "1M"], ["Expenses", "4M"]]) + kpis([["Collection rate", "28.4%", true], ["Classes", "8"], ["Payment methods", "4"]]) }
   },
   {
     pv: "pv2", meta: "KRA · VAT · eTIMS · Client work",
-    title: "Tax Compliance & Sales Performance Tracker",
-    lead: "One view of every VAT3 return, income tax filing, and sales metrics across small business clients.",
+    title: "Tax Compliance Tracker",
+    lead: "One Excel view of every VAT3 return and income tax filing across small business clients, with deadlines and penalty exposure flagged.",
     tools: ["Excel", "KRA iTax", "eTIMS", "Conditional Formatting"],
-    githubUrl: "https://github.com/Marynyamu/Sales-Performance-Dashboard",
+    githubUrl: "",
     q: "What is due, what is already filed, and where are penalties building up?",
     a: "I listed each obligation by client and month, tracked its status, and flagged backlogs and penalty exposure so deadlines did not arrive unnoticed.",
     r: "Backlogged VAT3 returns and iTax penalties were cleared in order of urgency.",
@@ -346,14 +350,14 @@ var PROJECTS = [
   },
   {
     pv: "pv3", meta: "Power BI · DAX · Portfolio build",
-    title: "Financial Performance Dashboard",
-    lead: "A Power BI report on a public financial dataset, built on a proper star schema instead of one flat table.",
-    tools: ["Power BI", "DAX", "Star schema", "Power Query (M)"],
+    title: "Sales Performance & Financial Analysis Dashboard",
+    lead: "A two-page Power BI report on Microsoft's public Financial Sample dataset, tracking revenue, profit, COGS and growth by country, segment and month.",
+    tools: ["Power BI", "DAX", "Power Query", "Calendar table"],
     githubUrl: "https://github.com/Marynyamu/Sales-Performance-Dashboard",
-    q: "How do revenue, cost and margin move over time, and what drives the change?",
-    a: "I modelled fact and dimension tables, wrote DAX measures for revenue, cost and margin, and cleaned the source data with Power Query.",
-    r: "A reusable model where a new measure takes minutes, not a rebuild.",
-    win: { title: "Operating margin", body: kpis([["Latest", "19.1%", true], ["Change", "+6.7 pts"], ["Quarters", "6"]]) + line([["Q1", 12.4], ["Q2", 14.1], ["Q3", 13.2], ["Q4", 16.8], ["Q5", 17.5], ["Q6", 19.1]], "%", 520, 210) }
+    q: "Which countries, segments and months drive revenue and profit, and how is growth spread across markets?",
+    a: "I prepared the data in Power Query, added a calendar table for time analysis, wrote DAX measures for revenue, profit, COGS and units sold, and built an executive overview page plus a detailed sales analysis page.",
+    r: "Management can go from headline totals to any country, segment or year using the filters, without asking for a new report.",
+    win: { title: "Executive Financial Review", body: "<img src='https://raw.githubusercontent.com/Marynyamu/Sales-Performance-Dashboard/main/screenshots/executive-financial-review.png' alt='Power BI Executive Financial Review page showing revenue, profit, COGS and sales by country' loading='lazy'>" }
   }
 ];
 
@@ -364,7 +368,7 @@ PROJECTS.forEach(function (p) {
     "<div><div class='meta'>" + p.meta + "</div><h3>" + p.title + "</h3><p class='lead'>" + p.lead + "</p>" +
     "<ul class='chips'>" + p.tools.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" +
     "<div class='proj-actions'>" +
-      "<a class='btn-gh' href='" + p.githubUrl + "' target='_blank' rel='noopener noreferrer'>View Code on GitHub</a>" +
+      (p.githubUrl ? "<a class='btn-gh' href='" + p.githubUrl + "' target='_blank' rel='noopener noreferrer'>View Code on GitHub</a>" : "") +
       "<details><summary>Read case study</summary><dl>" +
       "<div><dt>The question</dt><dd>" + p.q + "</dd></div><div><dt>What I did</dt><dd>" + p.a + "</dd></div><div><dt>The result</dt><dd>" + p.r + "</dd></div></dl></details>" +
     "</div>" +
